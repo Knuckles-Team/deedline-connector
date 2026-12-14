@@ -14,6 +14,8 @@ from deedline_connector.api_client import (
     PermitsChicagoApi,
     SocrataApi,
     SocrataCatalogApi,
+    ZoningCharlotteApi,
+    ZoningPortlandApi,
 )
 from deedline_connector.connector_contracts import CONTRACTS
 
@@ -164,6 +166,38 @@ OPERATIONS = (
         "/resource/ydr8-5enu.json",
         {"limit": 1, "offset": 1, "where": "x", "order": "x"},
         {"$limit": "1", "$offset": "1", "$where": "x", "$order": "x"},
+        None,
+    ),
+    (
+        ZoningPortlandApi,
+        "list_zones",
+        "get",
+        "/arcgis/rest/services/Public/Zoning/MapServer/0/query",
+        {"result_offset": 1, "result_record_count": 1},
+        {
+            "resultOffset": "1",
+            "resultRecordCount": "1",
+            "f": "json",
+            "outFields": "*",
+            "returnGeometry": "false",
+            "where": "1=1",
+        },
+        None,
+    ),
+    (
+        ZoningCharlotteApi,
+        "list_zones",
+        "get",
+        "/arcgis/rest/services/PLN/Zoning/MapServer/0/query",
+        {"result_offset": 1, "result_record_count": 1},
+        {
+            "resultOffset": "1",
+            "resultRecordCount": "1",
+            "f": "json",
+            "outFields": "*",
+            "returnGeometry": "false",
+            "where": "1=1",
+        },
         None,
     ),
 )

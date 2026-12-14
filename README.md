@@ -28,6 +28,8 @@ The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per
 | `parcels_cook_list_assessed_values` | Assessed values by parcel number and year from the county assessor |
 | `parcels_cook_list_sales` | Parcel sales of the county assessor (parcel number, sale date and price) |
 | `permits_chicago_list_permits` | Building permits of the city (permit number, type, status, issue date, street address) |
+| `zoning_portland_list_zones` | Zoning designation polygons of the city, attributes only |
+| `zoning_charlotte_list_zones` | Zoning district polygons of the city, attributes only |
 
 ## Data sources
 
@@ -44,6 +46,8 @@ Declared in `deedline_connector/connector_sources.py` and served as `connector:/
 | `parcels_cook_parcel_record_assessed` | `parcels_cook_list_assessed_values` | `ParcelRecord` |
 | `parcels_cook_sale_comparable` | `parcels_cook_list_sales` | `SaleComparable` |
 | `permits_chicago_building_permit` | `permits_chicago_list_permits` | `BuildingPermit` |
+| `zoning_portland_zoning_district` | `zoning_portland_list_zones` | `ZoningDistrict` |
+| `zoning_charlotte_zoning_district` | `zoning_charlotte_list_zones` | `ZoningDistrict` |
 
 ## Installation
 
@@ -67,6 +71,8 @@ For HTTP, `deedline-connector --transport streamable-http --host 0.0.0.0 --port 
 | `DEEDLINE_PARCELS_COOK_UNIVERSE_BASE_URL` | Endpoint | The base URL of the `parcels_cook_parcel_record_universe` instance. |
 | `DEEDLINE_PARCELS_COOK_ASSESSED_BASE_URL` | Endpoint | The base URL of the `parcels_cook_parcel_record_assessed` instance. |
 | `DEEDLINE_CHICAGO_BASE_URL` | Endpoint | The permits_chicago API base URL. |
+| `DEEDLINE_PORTLAND_BASE_URL` | Endpoint | The zoning_portland API base URL. |
+| `DEEDLINE_CHARLOTTE_BASE_URL` | Endpoint | The zoning_charlotte API base URL. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

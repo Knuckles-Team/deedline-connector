@@ -32,6 +32,11 @@
     rdfs:label "Building Permit" ;
     rdfs:comment "A building permit record the connector serves." .
 
+:ZoningDistrict a owl:Class ;
+    rdfs:subClassOf core:Region, core:Concept ;
+    rdfs:label "Zoning District" ;
+    rdfs:comment "A zoning district record the connector serves." .
+
 :SaleComparable a owl:Class ;
     rdfs:subClassOf core:Document, core:Concept ;
     rdfs:label "Sale Comparable" ;
@@ -102,3 +107,9 @@
     rdfs:comment "Links a sale comparable to the feature it joins on." ;
     rdfs:domain :SaleComparable ;
     rdfs:range core:Feature .
+
+:districtRegion a owl:ObjectProperty ;
+    rdfs:label "district region" ;
+    rdfs:comment "Links a zoning district to the region it joins on." ;
+    rdfs:domain :ZoningDistrict ;
+    rdfs:range core:Region .

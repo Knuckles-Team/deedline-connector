@@ -26,6 +26,6 @@ this repository copies none of them.
 
 ## Row test entries
 
-- `CONN-DEEDLINE-CONNECTOR-R004`: `tests/test_connector_sources.py::test_parcel_source_maps_the_declared_fields` (planned): a recorded parcel page maps to records with parcel number, geometry, owner and appraised value.
-- `CONN-DEEDLINE-CONNECTOR-R005`: `tests/test_connector_sources.py::test_zoning_source_maps_designation_and_permitted_uses` (planned): a recorded zoning layer maps to records with district code, designation and permitted uses.
-- `CONN-DEEDLINE-CONNECTOR-R006`: `tests/test_connector_sources.py::test_permit_and_comparable_sources_map_their_fields` (planned): recorded permit and sale pages map to records with their numbers, dates and prices.
+- `CONN-DEEDLINE-CONNECTOR-R004`: `tests/test_connector_sources.py::test_parcel_source_maps_the_declared_fields` and `tests/test_connector_sources.py::test_each_parcel_source_keeps_its_own_field_map` pass: recorded parcel pages map to records keyed by parcel number.
+- `CONN-DEEDLINE-CONNECTOR-R005`: `tests/test_connector_sources.py::test_zoning_sources_map_district_code_and_designation` passes for the served part (district code and designation). The permitted uses are open and unbound.
+- `CONN-DEEDLINE-CONNECTOR-R006`: `tests/test_connector_sources.py::test_permit_and_comparable_sources_map_their_fields` passes: recorded permit and sale pages map to records with their numbers, dates and prices.

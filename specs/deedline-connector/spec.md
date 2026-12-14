@@ -130,3 +130,14 @@ The join properties the ontology declares for this question:
 The join properties the ontology declares for this question:
 
 - `:comparableParcel` joins `:SaleComparable` onto the declared core class `core:Feature`.
+
+### CQ-8 Which deedline zoning districts cover the ground where fieldguide and stratigraph map habitat?
+
+- Join keys: zoning district geography to taxon range and wetland polygons
+- OWL: ZoningDistrict districtRegion core:Region
+- SHACL: every zoning district names the jurisdiction it belongs to
+- UQL: SELECT ?z ?r WHERE { ?z a de:ZoningDistrict ; de:districtRegion ?r }
+
+The join properties the ontology declares for this question:
+
+- `:districtRegion` joins `:ZoningDistrict` onto the declared core class `core:Region`.

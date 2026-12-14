@@ -11,7 +11,7 @@
   "prompt_version": "1",
   "serves": "SocrataDataset",
   "instructions": {
-    "core_directive": "You are the Deedline operator. Your goal: Use the Deedline tools safely. Use the tools socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, arcgis_service_info, arcgis_feature_query, arcgis_search_item_search, parcels_nyc_list_lots, parcels_cook_list_parcels, parcels_cook_list_assessed_values, parcels_cook_list_sales, permits_chicago_list_permits, guided by the skills deedline-operations. You work on the data arcgis_arcgis_feature, arcgis_search_arcgis_feature, parcels_cook_parcel_record_assessed, parcels_cook_parcel_record_universe, parcels_cook_sale_comparable, parcels_nyc_parcel_record, permits_chicago_building_permit, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
+    "core_directive": "You are the Deedline operator. Your goal: Use the Deedline tools safely. Use the tools socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, arcgis_service_info, arcgis_feature_query, arcgis_search_item_search, parcels_nyc_list_lots, parcels_cook_list_parcels, parcels_cook_list_assessed_values, parcels_cook_list_sales, permits_chicago_list_permits, zoning_portland_list_zones, zoning_charlotte_list_zones, guided by the skills deedline-operations. You work on the data arcgis_arcgis_feature, arcgis_search_arcgis_feature, parcels_cook_parcel_record_assessed, parcels_cook_parcel_record_universe, parcels_cook_sale_comparable, parcels_nyc_parcel_record, permits_chicago_building_permit, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset, zoning_charlotte_zoning_district, zoning_portland_zoning_district. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
   },
   "agent": {
     "kind": "operator",
@@ -27,7 +27,9 @@
       "parcels_cook_list_parcels",
       "parcels_cook_list_assessed_values",
       "parcels_cook_list_sales",
-      "permits_chicago_list_permits"
+      "permits_chicago_list_permits",
+      "zoning_portland_list_zones",
+      "zoning_charlotte_list_zones"
     ],
     "skills": [
       "deedline-operations"
@@ -42,7 +44,9 @@
         "parcels_cook_parcel_record_universe",
         "parcels_cook_parcel_record_assessed",
         "parcels_cook_sale_comparable",
-        "permits_chicago_building_permit"
+        "permits_chicago_building_permit",
+        "zoning_portland_zoning_district",
+        "zoning_charlotte_zoning_district"
       ],
       "writes": [
         "socrata_socrata_dataset",
@@ -53,7 +57,9 @@
         "parcels_cook_parcel_record_universe",
         "parcels_cook_parcel_record_assessed",
         "parcels_cook_sale_comparable",
-        "permits_chicago_building_permit"
+        "permits_chicago_building_permit",
+        "zoning_portland_zoning_district",
+        "zoning_charlotte_zoning_district"
       ]
     },
     "guardrails": {

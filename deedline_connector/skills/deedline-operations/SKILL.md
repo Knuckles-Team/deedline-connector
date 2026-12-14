@@ -34,3 +34,9 @@ Read before you change. Ask for approval before any write; delete only after the
 
 ## Permits Chicago
 - `permits_chicago_list_permits`: read. Building permits of the city (permit number, type, status, issue date, street address).
+
+## Zoning Portland
+- `zoning_portland_list_zones`: read. Zoning designation polygons of the city, attributes only.
+
+## Zoning Charlotte
+- `zoning_charlotte_list_zones`: read. Zoning district polygons of the city, attributes only.

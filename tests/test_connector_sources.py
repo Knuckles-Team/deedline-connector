@@ -5,9 +5,7 @@ opens a socket.
 """
 
 import pytest
-from scion_sdk.ingest.source_metadata import META_KEY
-
-from deedline_connector.connector_sources import SOURCES
+from scion_sdk.ingest.live_declaration import load_declaration
 
 PARCEL_LOTS = [
     {
@@ -58,65 +56,119 @@ PERMITS = [
 ]
 
 
-def _source(source_id):
-    """The declared entry of one source id, with its own field map."""
-    entries = [entry for meta in SOURCES for entry in meta[META_KEY]]
-    return next(entry for entry in entries if entry["source_id"] == source_id)
+ZONING_PORTLAND = {
+    "features": [
+        {
+            "attributes": {
+                "OBJECTID": 1,
+                "ZONE": "R5",
+                "ZONE_DESC": "Single-Dwelling Residential 5,000",
+                "CMP_DESC": "Single-Dwelling 5,000",
+            }
+        }
+    ]
+}
+ZONING_CHARLOTTE = {
+    "features": [
+        {
+            "attributes": {
+                "OBJECTID": 7,
+                "ZoneDes": "R-4",
+                "ZoneClass": "Residential",
+                "Overlay": "HD-O",
+            }
+        }
+    ]
+}
+
+DECLARATION = load_declaration("deedline_connector")
+
+
+def _dig(value, path):
+    for part in path.split("."):
+        value = value[part]
+    return value
 
 
 def _mapped(source_id, page):
-    """One declared record per row: the id from the declared id field, every mapped field read."""
-    spec = _source(source_id)
-    fields = spec["mapping"]["fields"]
-    rows = []
-    for row in page:
-        identifier = row.get(spec["id_field"])
+    """The records a source declares for a page: the id by its own id path, the fields by the source's own map."""
+    spec = DECLARATION.source(source_id)
+    fields = DECLARATION.mapping_for(spec).fields
+    rows = _dig(page, spec.records_path) if spec.records_path else page
+    out = []
+    for row in rows:
+        identifier = _dig(row, spec.id_field)
         assert identifier, (
-            f"{source_id}: the declared id field {spec['id_field']!r} is absent from the row"
+            f"{source_id}: the declared id path {spec.id_field!r} reads nothing"
         )
-        rows.append(
-            (
-                str(identifier),
-                {name: row[path] for name, path in fields.items() if path in row},
-            )
+        out.append(
+            (str(identifier), {name: _dig(row, path) for name, path in fields.items()})
         )
-    return spec, rows
+    return spec, out
 
 
 # spec: CONN-DEEDLINE-CONNECTOR-R004
 @pytest.mark.spec("CONN-DEEDLINE-CONNECTOR-R004")
 def test_parcel_source_maps_the_declared_fields():
     spec, rows = _mapped("parcels_nyc_parcel_record", PARCEL_LOTS)
-    assert spec["record_type"] == "ParcelRecord"
+    assert spec.record_type == "ParcelRecord"
     ((identifier, record),) = rows
     assert identifier == "4087790057.00000000"
-    assert record["ownername"] == "SINGH, SEWAK"
-    assert record["assesstot"] == "70560.00000"
+    assert record["parcel_number"] == identifier
+    assert record["owner"] == "SINGH, SEWAK"
+    assert record["appraised_value"] == "70560.00000"
     assert (record["latitude"], record["longitude"]) == ("40.7398727", "-73.7016504")
 
 
 # spec: CONN-DEEDLINE-CONNECTOR-R004
 @pytest.mark.spec("CONN-DEEDLINE-CONNECTOR-R004")
-def test_county_parcel_and_appraisal_sources_key_on_the_parcel_number():
-    _, parcels = _mapped("parcels_cook_parcel_record_universe", COOK_PARCELS)
-    assert parcels[0][0] == "29071070470000"
-    assert parcels[0][1]["lon"] == "-87.6777307912"
-    spec, assessed = _mapped("parcels_cook_parcel_record_assessed", COOK_ASSESSED)
-    assert spec["record_type"] == "ParcelRecord"
-    assert assessed[0][1]["pin"] == "32213210090000"
-    assert assessed[0][1]["board_tot"] == "3294"
+def test_each_parcel_source_keeps_its_own_field_map():
+    ids = (
+        "parcels_nyc_parcel_record",
+        "parcels_cook_parcel_record_universe",
+        "parcels_cook_parcel_record_assessed",
+    )
+    maps = {i: DECLARATION.mapping_for(DECLARATION.source(i)).fields for i in ids}
+    assert maps[ids[0]]["parcel_number"] == "bbl"
+    assert maps[ids[1]]["parcel_number"] == "pin"
+    assert maps[ids[2]]["appraised_value"] == "board_tot"
+    assert "appraised_value" not in maps[ids[1]]
+    assert "ParcelRecord" not in DECLARATION.schema_mappings
+    _, universe = _mapped(ids[1], COOK_PARCELS)
+    assert universe[0][0] == "29071070470000"
+    assert universe[0][1]["longitude"] == "-87.6777307912"
+    _, assessed = _mapped(ids[2], COOK_ASSESSED)
+    assert assessed[0][1]["parcel_number"] == "32213210090000"
+    assert assessed[0][1]["appraised_value"] == "3294"
+
+
+# spec: CONN-DEEDLINE-CONNECTOR-R005
+@pytest.mark.spec("CONN-DEEDLINE-CONNECTOR-R005")
+def test_zoning_sources_map_district_code_and_designation():
+    spec, portland = _mapped("zoning_portland_zoning_district", ZONING_PORTLAND)
+    assert spec.record_type == "ZoningDistrict"
+    assert spec.id_field == "attributes.OBJECTID"
+    assert portland[0][0] == "1"
+    assert portland[0][1]["district_code"] == "R5"
+    assert portland[0][1]["designation"] == "Single-Dwelling Residential 5,000"
+    _, charlotte = _mapped("zoning_charlotte_zoning_district", ZONING_CHARLOTTE)
+    assert charlotte[0][0] == "7"
+    assert (charlotte[0][1]["district_code"], charlotte[0][1]["designation"]) == (
+        "R-4",
+        "Residential",
+    )
 
 
 # spec: CONN-DEEDLINE-CONNECTOR-R006
 @pytest.mark.spec("CONN-DEEDLINE-CONNECTOR-R006")
 def test_permit_and_comparable_sources_map_their_fields():
     spec, permits = _mapped("permits_chicago_building_permit", PERMITS)
-    assert spec["record_type"] == "BuildingPermit"
+    assert spec.record_type == "BuildingPermit"
     assert permits[0][0] == "B101042273"
-    assert permits[0][1]["permit_status"] == "COMPLETE"
+    assert permits[0][1]["status"] == "COMPLETE"
     assert permits[0][1]["issue_date"].startswith("2024-04-11")
     spec, sales = _mapped("parcels_cook_sale_comparable", COOK_SALES)
-    assert spec["record_type"] == "SaleComparable"
-    assert sales[0][1]["pin"] == "20223260160000"
+    assert spec.record_type == "SaleComparable"
+    assert sales[0][1]["parcel_number"] == "20223260160000"
     assert sales[0][1]["sale_price"] == "1000000"
     assert sales[0][1]["sale_date"].startswith("2023-01-12")

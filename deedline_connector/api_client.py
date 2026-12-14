@@ -294,3 +294,55 @@ class PermitsChicagoApi:
                 {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
             ),
         )
+
+
+class ZoningPortlandApi:
+    """One method per Deedline Zoning Portland API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def list_zones(
+        self, result_offset: int | None = None, result_record_count: int | None = None
+    ) -> dict[str, Any]:
+        """GET /arcgis/rest/services/Public/Zoning/MapServer/0/query: Zoning designation polygons of the city, attributes only."""
+        return _send(
+            self._http.get,
+            "/arcgis/rest/services/Public/Zoning/MapServer/0/query",
+            params=_compact(
+                {
+                    "f": "json",
+                    "outFields": "*",
+                    "returnGeometry": "false",
+                    "where": "1=1",
+                    "resultOffset": result_offset,
+                    "resultRecordCount": result_record_count,
+                }
+            ),
+        )
+
+
+class ZoningCharlotteApi:
+    """One method per Deedline Zoning Charlotte API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def list_zones(
+        self, result_offset: int | None = None, result_record_count: int | None = None
+    ) -> dict[str, Any]:
+        """GET /arcgis/rest/services/PLN/Zoning/MapServer/0/query: Zoning district polygons of the city, attributes only."""
+        return _send(
+            self._http.get,
+            "/arcgis/rest/services/PLN/Zoning/MapServer/0/query",
+            params=_compact(
+                {
+                    "f": "json",
+                    "outFields": "*",
+                    "returnGeometry": "false",
+                    "where": "1=1",
+                    "resultOffset": result_offset,
+                    "resultRecordCount": result_record_count,
+                }
+            ),
+        )

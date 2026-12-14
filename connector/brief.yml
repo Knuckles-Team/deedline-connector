@@ -134,15 +134,15 @@ upstreams:
             type: string
   sources:
   - list_operation: list_lots
-    id_field: bbl
+    id_field: parcel_number
     fields:
-      bbl: bbl
-      ownername: ownername
-      assesstot: assesstot
+      parcel_number: bbl
+      owner: ownername
+      appraised_value: assesstot
       latitude: latitude
       longitude: longitude
       address: address
-      zonedist1: zonedist1
+      zoning_district: zonedist1
 - prefix: parcels_cook
   auth: none
   base_url_env: DEEDLINE_COOK_BASE_URL
@@ -222,24 +222,24 @@ upstreams:
             type: string
   sources:
   - list_operation: list_parcels
-    id_field: pin
+    id_field: parcel_number
     instances:
     - name: universe
     fields:
-      pin: pin
+      parcel_number: pin
       year: year
-      township_name: township_name
-      lat: lat
-      lon: lon
+      township: township_name
+      latitude: lat
+      longitude: lon
   - list_operation: list_assessed_values
     id_field: row_id
     instances:
     - name: assessed
     fields:
       row_id: row_id
-      pin: pin
+      parcel_number: pin
       year: year
-      board_tot: board_tot
+      appraised_value: board_tot
   - record:
       class: SaleComparable
       parent: https://knuckles-team.github.io/ontology/core#Document
@@ -247,7 +247,7 @@ upstreams:
     id_field: row_id
     fields:
       row_id: row_id
-      pin: pin
+      parcel_number: pin
       sale_date: sale_date
       sale_price: sale_price
       deed_type: deed_type
@@ -288,14 +288,108 @@ upstreams:
             type: string
   sources:
   - list_operation: list_permits
-    id_field: permit_
+    id_field: permit_number
     fields:
-      permit_: permit_
+      permit_number: permit_
       permit_type: permit_type
-      permit_status: permit_status
+      status: permit_status
       issue_date: issue_date
       street_number: street_number
       street_name: street_name
+- prefix: zoning_portland
+  auth: none
+  base_url_env: DEEDLINE_PORTLAND_BASE_URL
+  record:
+    class: ZoningDistrict
+    parent: Region
+  operations:
+  - name: list_zones
+    method: GET
+    path: /arcgis/rest/services/Public/Zoning/MapServer/0/query
+    summary: Zoning designation polygons of the city, attributes only.
+    query:
+    - resultOffset?:integer
+    - resultRecordCount?:integer
+    fixed:
+      where: 1=1
+      outFields: '*'
+      returnGeometry: 'false'
+      f: json
+    response:
+      type: object
+      properties:
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              attributes:
+                type: object
+                properties:
+                  OBJECTID:
+                    type: integer
+                  ZONE:
+                    type: string
+                  ZONE_DESC:
+                    type: string
+                  CMP_DESC:
+                    type: string
+  sources:
+  - list_operation: list_zones
+    id_field: object_id
+    records_path: features
+    fields:
+      object_id: attributes.OBJECTID
+      district_code: attributes.ZONE
+      designation: attributes.ZONE_DESC
+      plan_designation: attributes.CMP_DESC
+- prefix: zoning_charlotte
+  auth: none
+  base_url_env: DEEDLINE_CHARLOTTE_BASE_URL
+  record:
+    class: ZoningDistrict
+    parent: Region
+  operations:
+  - name: list_zones
+    method: GET
+    path: /arcgis/rest/services/PLN/Zoning/MapServer/0/query
+    summary: Zoning district polygons of the city, attributes only.
+    query:
+    - resultOffset?:integer
+    - resultRecordCount?:integer
+    fixed:
+      where: 1=1
+      outFields: '*'
+      returnGeometry: 'false'
+      f: json
+    response:
+      type: object
+      properties:
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              attributes:
+                type: object
+                properties:
+                  OBJECTID:
+                    type: integer
+                  ZoneDes:
+                    type: string
+                  ZoneClass:
+                    type: string
+                  Overlay:
+                    type: string
+  sources:
+  - list_operation: list_zones
+    id_field: object_id
+    records_path: features
+    fields:
+      object_id: attributes.OBJECTID
+      district_code: attributes.ZoneDes
+      designation: attributes.ZoneClass
+      overlay: attributes.Overlay
 joins:
 - question: Which deedline parcels carry the flood hazard zones and storm surge exposure that breakwater
     maps for the same land plan?
@@ -392,3 +486,15 @@ joins:
     range: https://knuckles-team.github.io/ontology/core#Feature
   shacl: every sales comparable names its parcel number
   uql: SELECT ?s ?f WHERE { ?s a de:SaleComparable ; de:comparableParcel ?f }
+- question: Which deedline zoning districts cover the ground where fieldguide and stratigraph map habitat?
+  connectors:
+  - fieldguide-connector
+  - stratigraph-connector
+  keys: zoning district geography to taxon range and wetland polygons
+  owl: ZoningDistrict districtRegion core:Region
+  properties:
+  - name: districtRegion
+    domain: ZoningDistrict
+    range: Region
+  shacl: every zoning district names the jurisdiction it belongs to
+  uql: SELECT ?z ?r WHERE { ?z a de:ZoningDistrict ; de:districtRegion ?r }

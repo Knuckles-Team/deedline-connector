@@ -66,4 +66,18 @@ LOCATIONS = (
         "permits_chicago_list_permits",
         federation_key="id",
     ),
+    DataLocation(
+        "zoning_portland_zoning_district",
+        ("ZoningDistrict",),
+        "DEEDLINE_PORTLAND_BASE_URL",
+        "zoning_portland_list_zones",
+        federation_key="id",
+    ),
+    DataLocation(
+        "zoning_charlotte_zoning_district",
+        ("ZoningDistrict",),
+        "DEEDLINE_CHARLOTTE_BASE_URL",
+        "zoning_charlotte_list_zones",
+        federation_key="id",
+    ),
 )

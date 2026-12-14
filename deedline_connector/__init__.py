@@ -10,6 +10,8 @@ from .api_client import (
     PermitsChicagoApi,
     SocrataApi,
     SocrataCatalogApi,
+    ZoningCharlotteApi,
+    ZoningPortlandApi,
 )
 from .auth import (
     get_arcgis_client,
@@ -19,6 +21,8 @@ from .auth import (
     get_permits_chicago_client,
     get_socrata_catalog_client,
     get_socrata_client,
+    get_zoning_charlotte_client,
+    get_zoning_portland_client,
 )
 
 connector = Connector(
@@ -51,6 +55,16 @@ connector = Connector(
             "client_cls": PermitsChicagoApi,
             "get_client": get_permits_chicago_client,
             "prefix": "permits_chicago",
+        },
+        {
+            "client_cls": ZoningPortlandApi,
+            "get_client": get_zoning_portland_client,
+            "prefix": "zoning_portland",
+        },
+        {
+            "client_cls": ZoningCharlotteApi,
+            "get_client": get_zoning_charlotte_client,
+            "prefix": "zoning_charlotte",
         },
     ),
     instructions="Operate Deedline. Read before you change; confirm before you delete.",

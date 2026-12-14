@@ -10,6 +10,8 @@ from .api_client import (
     PermitsChicagoApi,
     SocrataApi,
     SocrataCatalogApi,
+    ZoningCharlotteApi,
+    ZoningPortlandApi,
 )
 
 # Auth scheme, TLS profile, delegation, retries and credential rotation are SDK
@@ -65,6 +67,20 @@ _permits_chicago_http = client_factory(
     delegation=True,
 )
 
+_zoning_portland_http = client_factory(
+    url_env="DEEDLINE_PORTLAND_BASE_URL",
+    auth=NoAuth(),
+    tls="zoning_portland",
+    delegation=True,
+)
+
+_zoning_charlotte_http = client_factory(
+    url_env="DEEDLINE_CHARLOTTE_BASE_URL",
+    auth=NoAuth(),
+    tls="zoning_charlotte",
+    delegation=True,
+)
+
 
 def get_socrata_client() -> SocrataApi:
     """Return the socrata client over the SDK-governed HTTP client."""
@@ -99,3 +115,13 @@ def get_parcels_cook_client() -> ParcelsCookApi:
 def get_permits_chicago_client() -> PermitsChicagoApi:
     """Return the permits_chicago client over the SDK-governed HTTP client."""
     return PermitsChicagoApi(_permits_chicago_http())
+
+
+def get_zoning_portland_client() -> ZoningPortlandApi:
+    """Return the zoning_portland client over the SDK-governed HTTP client."""
+    return ZoningPortlandApi(_zoning_portland_http())
+
+
+def get_zoning_charlotte_client() -> ZoningCharlotteApi:
+    """Return the zoning_charlotte client over the SDK-governed HTTP client."""
+    return ZoningCharlotteApi(_zoning_charlotte_http())

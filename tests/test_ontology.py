@@ -23,6 +23,7 @@ JOINS = (
     ("parcelJurisdiction", "GeopoliticalEntity"),
     ("permitCommunity", "Region"),
     ("comparableParcel", "Feature"),
+    ("districtRegion", "Region"),
 )
 
 
