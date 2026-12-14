@@ -1,0 +1,74 @@
+# deedline-connector
+
+![PyPI - Version](https://img.shields.io/pypi/v/deedline-connector)
+![PyPI - License](https://img.shields.io/pypi/l/deedline-connector)
+![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/deedline-connector)
+
+> MCP connector for Deedline.
+
+## Overview
+
+The connector serves the Deedline API over MCP, one tool per operation, one prefix per upstream. The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the data-source declaration (`connector://resources`).
+
+## Tools
+
+The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per upstream. The HTTP verb sets the risk class: GET reads, PUT and POST write, DELETE asks for confirmation.
+
+| Tool | What it does |
+|---|---|
+| `socrata_dataset_metadata` | Dataset metadata (columns, types, attribution) by four-by-four id |
+| `socrata_dataset_rows` | Dataset rows with legacy pagination |
+| `socrata_soda3_query` | SODA 3.0 SQL-style query over a dataset |
+| `socrata_catalog_catalog_search` | Search the national Socrata open-data catalog for datasets |
+| `arcgis_service_info` | MapServer service description and layer list |
+| `arcgis_feature_query` | Query features of one MapServer layer (attribute, spatial and count) |
+| `arcgis_search_item_search` | Search ArcGIS items (datasets, services, maps) by keyword |
+
+## Data sources
+
+Declared in `deedline_connector/connector_sources.py` and served as `connector://resources`.
+
+| Source | Tool | Record type |
+|---|---|---|
+| `socrata_socrata_dataset` | `socrata_dataset_metadata` | `SocrataDataset` |
+| `socrata_catalog_socrata_catalog_hit` | `socrata_catalog_catalog_search` | `SocrataCatalogHit` |
+| `arcgis_arcgis_feature` | `arcgis_service_info` | `ArcgisFeature` |
+| `arcgis_search_arcgis_feature` | `arcgis_search_item_search` | `ArcgisFeature` |
+
+## Installation
+
+```bash
+pip install deedline-connector
+deedline-connector --transport stdio
+```
+
+For HTTP, `deedline-connector --transport streamable-http --host 0.0.0.0 --port 8000`. The connector is also published as a container image by the shared release pipeline.
+
+## Configuration
+
+| Variable | Kind | Meaning |
+|---|---|---|
+| `DEEDLINE_SOCRATA_BASE_URL` | Endpoint | The socrata API base URL. |
+| `DEEDLINE_SOCRATA_CATALOG_BASE_URL` | Endpoint | The socrata_catalog API base URL. |
+| `DEEDLINE_ARCGIS_BASE_URL` | Endpoint | The arcgis API base URL. |
+| `DEEDLINE_ARCGIS_SEARCH_BASE_URL` | Endpoint | The arcgis_search API base URL. |
+
+Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
+
+## Specifications
+
+Every behavior is a row in `specs/deedline-connector/` with a bound test (`specs/README.md` indexes the specs). Status is computed, never written. `specs/deedline-connector/research.md` ends with a `Reviewer:` line that reads `pending` until a different agent has run the `spec-red-team` skill.
+
+## Development
+
+```bash
+uv sync --all-extras
+uv run pytest
+uvx pre-commit run --all-files
+```
+
+`AGENTS.md` holds the contributor guidance, the spec-driven flow and the release steps (bump first, tag last).
+
+## License
+
+MIT. See `LICENSE`.

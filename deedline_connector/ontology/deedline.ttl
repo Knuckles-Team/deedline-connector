@@ -1,0 +1,71 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/deedline#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Deedline classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:SocrataDataset a owl:Class ;
+    rdfs:subClassOf core:Dataset, core:Concept ;
+    rdfs:label "Socrata Dataset" ;
+    rdfs:comment "A socrata dataset record the connector serves." .
+
+:SocrataCatalogHit a owl:Class ;
+    rdfs:subClassOf core:SearchHit, core:Concept ;
+    rdfs:label "Socrata Catalog Hit" ;
+    rdfs:comment "A socrata catalog hit record the connector serves." .
+
+:ArcgisFeature a owl:Class ;
+    rdfs:subClassOf core:Feature, core:Concept ;
+    rdfs:label "Arcgis Feature" ;
+    rdfs:comment "A arcgis feature record the connector serves." .
+
+:parcelRecords a owl:ObjectProperty ;
+    rdfs:label "parcel records" ;
+    rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:Dataset .
+
+:parcelGeometry a owl:ObjectProperty ;
+    rdfs:label "parcel geometry" ;
+    rdfs:comment "Links a arcgis feature to the feature it joins on." ;
+    rdfs:domain :ArcgisFeature ;
+    rdfs:range core:Feature .
+
+:permitRecords a owl:ObjectProperty ;
+    rdfs:label "permit records" ;
+    rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:Dataset .
+
+:appraisalRoll a owl:ObjectProperty ;
+    rdfs:label "appraisal roll" ;
+    rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:Dataset .
+
+:zoningDistrict a owl:ObjectProperty ;
+    rdfs:label "zoning district" ;
+    rdfs:comment "Links a arcgis feature to the region it joins on." ;
+    rdfs:domain :ArcgisFeature ;
+    rdfs:range core:Region .
+
+:salesComparable a owl:ObjectProperty ;
+    rdfs:label "sales comparable" ;
+    rdfs:comment "Links a arcgis feature to the document it joins on." ;
+    rdfs:domain :ArcgisFeature ;
+    rdfs:range core:Document .
+
+:jurisdictionIdentity a owl:ObjectProperty ;
+    rdfs:label "jurisdiction identity" ;
+    rdfs:comment "Links a socrata dataset to the geopoliticalentity it joins on." ;
+    rdfs:domain :SocrataDataset ;
+    rdfs:range core:GeopoliticalEntity .
+
+:catalogHitIdentity a owl:ObjectProperty ;
+    rdfs:label "catalog hit identity" ;
+    rdfs:comment "Links a socrata catalog hit to the geopoliticalentity it joins on." ;
+    rdfs:domain :SocrataCatalogHit ;
+    rdfs:range core:GeopoliticalEntity .
