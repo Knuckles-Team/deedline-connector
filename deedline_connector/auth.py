@@ -2,7 +2,15 @@
 
 from scion_sdk.auth.declare import NoAuth, client_factory
 
-from .api_client import ArcgisApi, ArcgisSearchApi, SocrataApi, SocrataCatalogApi
+from .api_client import (
+    ArcgisApi,
+    ArcgisSearchApi,
+    ParcelsCookApi,
+    ParcelsNycApi,
+    PermitsChicagoApi,
+    SocrataApi,
+    SocrataCatalogApi,
+)
 
 # Auth scheme, TLS profile, delegation, retries and credential rotation are SDK
 # components. Swap a scheme — `Bearer`, `NoAuth`, `ApiKey`, `Basic`,
@@ -36,6 +44,27 @@ _arcgis_search_http = client_factory(
     delegation=True,
 )
 
+_parcels_nyc_http = client_factory(
+    url_env="DEEDLINE_NYC_BASE_URL",
+    auth=NoAuth(),
+    tls="parcels_nyc",
+    delegation=True,
+)
+
+_parcels_cook_http = client_factory(
+    url_env="DEEDLINE_COOK_BASE_URL",
+    auth=NoAuth(),
+    tls="parcels_cook",
+    delegation=True,
+)
+
+_permits_chicago_http = client_factory(
+    url_env="DEEDLINE_CHICAGO_BASE_URL",
+    auth=NoAuth(),
+    tls="permits_chicago",
+    delegation=True,
+)
+
 
 def get_socrata_client() -> SocrataApi:
     """Return the socrata client over the SDK-governed HTTP client."""
@@ -55,3 +84,18 @@ def get_arcgis_client() -> ArcgisApi:
 def get_arcgis_search_client() -> ArcgisSearchApi:
     """Return the arcgis_search client over the SDK-governed HTTP client."""
     return ArcgisSearchApi(_arcgis_search_http())
+
+
+def get_parcels_nyc_client() -> ParcelsNycApi:
+    """Return the parcels_nyc client over the SDK-governed HTTP client."""
+    return ParcelsNycApi(_parcels_nyc_http())
+
+
+def get_parcels_cook_client() -> ParcelsCookApi:
+    """Return the parcels_cook client over the SDK-governed HTTP client."""
+    return ParcelsCookApi(_parcels_cook_http())
+
+
+def get_permits_chicago_client() -> PermitsChicagoApi:
+    """Return the permits_chicago client over the SDK-governed HTTP client."""
+    return PermitsChicagoApi(_permits_chicago_http())

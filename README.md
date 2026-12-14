@@ -23,6 +23,11 @@ The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per
 | `arcgis_service_info` | MapServer service description and layer list |
 | `arcgis_feature_query` | Query features of one MapServer layer (attribute, spatial and count) |
 | `arcgis_search_item_search` | Search ArcGIS items (datasets, services, maps) by keyword |
+| `parcels_nyc_list_lots` | Tax lots of the municipal land-use dataset (borough, block, lot, owner, assessed value, coordinates) |
+| `parcels_cook_list_parcels` | Parcel universe of the county assessor (parcel number, township, coordinates) |
+| `parcels_cook_list_assessed_values` | Assessed values by parcel number and year from the county assessor |
+| `parcels_cook_list_sales` | Parcel sales of the county assessor (parcel number, sale date and price) |
+| `permits_chicago_list_permits` | Building permits of the city (permit number, type, status, issue date, street address) |
 
 ## Data sources
 
@@ -34,6 +39,11 @@ Declared in `deedline_connector/connector_sources.py` and served as `connector:/
 | `socrata_catalog_socrata_catalog_hit` | `socrata_catalog_catalog_search` | `SocrataCatalogHit` |
 | `arcgis_arcgis_feature` | `arcgis_service_info` | `ArcgisFeature` |
 | `arcgis_search_arcgis_feature` | `arcgis_search_item_search` | `ArcgisFeature` |
+| `parcels_nyc_parcel_record` | `parcels_nyc_list_lots` | `ParcelRecord` |
+| `parcels_cook_parcel_record_universe` | `parcels_cook_list_parcels` | `ParcelRecord` |
+| `parcels_cook_parcel_record_assessed` | `parcels_cook_list_assessed_values` | `ParcelRecord` |
+| `parcels_cook_sale_comparable` | `parcels_cook_list_sales` | `SaleComparable` |
+| `permits_chicago_building_permit` | `permits_chicago_list_permits` | `BuildingPermit` |
 
 ## Installation
 
@@ -52,6 +62,11 @@ For HTTP, `deedline-connector --transport streamable-http --host 0.0.0.0 --port 
 | `DEEDLINE_SOCRATA_CATALOG_BASE_URL` | Endpoint | The socrata_catalog API base URL. |
 | `DEEDLINE_ARCGIS_BASE_URL` | Endpoint | The arcgis API base URL. |
 | `DEEDLINE_ARCGIS_SEARCH_BASE_URL` | Endpoint | The arcgis_search API base URL. |
+| `DEEDLINE_NYC_BASE_URL` | Endpoint | The parcels_nyc API base URL. |
+| `DEEDLINE_COOK_BASE_URL` | Endpoint | The parcels_cook API base URL. |
+| `DEEDLINE_PARCELS_COOK_UNIVERSE_BASE_URL` | Endpoint | The base URL of the `parcels_cook_parcel_record_universe` instance. |
+| `DEEDLINE_PARCELS_COOK_ASSESSED_BASE_URL` | Endpoint | The base URL of the `parcels_cook_parcel_record_assessed` instance. |
+| `DEEDLINE_CHICAGO_BASE_URL` | Endpoint | The permits_chicago API base URL. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

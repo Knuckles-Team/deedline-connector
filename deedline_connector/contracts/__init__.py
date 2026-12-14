@@ -8,6 +8,18 @@ from .arcgis_search_sharing import (
     ARCGIS_SEARCH_SHARING_CONTRACTS,
     ARCGIS_SEARCH_SHARING_LINKS,
 )
+from .parcels_cook_resource import (
+    PARCELS_COOK_RESOURCE_CONTRACTS,
+    PARCELS_COOK_RESOURCE_LINKS,
+)
+from .parcels_nyc_resource import (
+    PARCELS_NYC_RESOURCE_CONTRACTS,
+    PARCELS_NYC_RESOURCE_LINKS,
+)
+from .permits_chicago_resource import (
+    PERMITS_CHICAGO_RESOURCE_CONTRACTS,
+    PERMITS_CHICAGO_RESOURCE_LINKS,
+)
 from .socrata_api import SOCRATA_API_CONTRACTS, SOCRATA_API_LINKS
 from .socrata_catalog_api import (
     SOCRATA_CATALOG_API_CONTRACTS,
@@ -21,6 +33,9 @@ CONTRACTS = (
     *SOCRATA_CATALOG_API_CONTRACTS,
     *ARCGIS_ARCGIS_CONTRACTS,
     *ARCGIS_SEARCH_SHARING_CONTRACTS,
+    *PARCELS_NYC_RESOURCE_CONTRACTS,
+    *PARCELS_COOK_RESOURCE_CONTRACTS,
+    *PERMITS_CHICAGO_RESOURCE_CONTRACTS,
 )
 LINKS = (
     *SOCRATA_API_LINKS,
@@ -28,6 +43,9 @@ LINKS = (
     *SOCRATA_CATALOG_API_LINKS,
     *ARCGIS_ARCGIS_LINKS,
     *ARCGIS_SEARCH_SHARING_LINKS,
+    *PARCELS_NYC_RESOURCE_LINKS,
+    *PARCELS_COOK_RESOURCE_LINKS,
+    *PERMITS_CHICAGO_RESOURCE_LINKS,
 )
 ROLES = (
     BusinessRole(
@@ -38,6 +56,9 @@ ROLES = (
             "socrata_catalog-api",
             "arcgis-arcgis",
             "arcgis_search-sharing",
+            "parcels_nyc-resource",
+            "parcels_cook-resource",
+            "permits_chicago-resource",
         ),
     ),
 )

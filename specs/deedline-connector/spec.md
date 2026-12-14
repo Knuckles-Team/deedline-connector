@@ -97,3 +97,36 @@ The join properties the ontology declares for this question:
 
 - `:jurisdictionIdentity` joins `:SocrataDataset` onto the declared core class `core:GeopoliticalEntity`.
 - `:catalogHitIdentity` joins `:SocrataCatalogHit` onto the declared core class `core:GeopoliticalEntity`.
+
+### CQ-5 Which deedline parcel records fall in the counties and municipalities that concordance names?
+
+- Join keys: parcel number and jurisdiction to county and municipality identities
+- OWL: ParcelRecord parcelJurisdiction core:GeopoliticalEntity
+- SHACL: every parcel record names its jurisdiction
+- UQL: SELECT ?p ?g WHERE { ?p a de:ParcelRecord ; de:parcelJurisdiction ?g }
+
+The join properties the ontology declares for this question:
+
+- `:parcelJurisdiction` joins `:ParcelRecord` onto the declared core class `core:GeopoliticalEntity`.
+
+### CQ-6 Which deedline building permits fall in the communities that townsquare catalogs?
+
+- Join keys: permit street address to community geography
+- OWL: BuildingPermit permitCommunity core:Region
+- SHACL: every permit record names the parcel or address it applies to
+- UQL: SELECT ?p ?r WHERE { ?p a de:BuildingPermit ; de:permitCommunity ?r }
+
+The join properties the ontology declares for this question:
+
+- `:permitCommunity` joins `:BuildingPermit` onto the declared core class `core:Region`.
+
+### CQ-7 Which deedline sales comparables sit on parcels that breakwater maps for flood hazard?
+
+- Join keys: sale parcel number to parcel geometry and flood zone
+- OWL: SaleComparable comparableParcel core:Feature
+- SHACL: every sales comparable names its parcel number
+- UQL: SELECT ?s ?f WHERE { ?s a de:SaleComparable ; de:comparableParcel ?f }
+
+The join properties the ontology declares for this question:
+
+- `:comparableParcel` joins `:SaleComparable` onto the declared core class `core:Feature`.

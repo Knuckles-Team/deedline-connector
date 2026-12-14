@@ -2,10 +2,21 @@
 
 from scion_sdk.connector import Connector
 
-from .api_client import ArcgisApi, ArcgisSearchApi, SocrataApi, SocrataCatalogApi
+from .api_client import (
+    ArcgisApi,
+    ArcgisSearchApi,
+    ParcelsCookApi,
+    ParcelsNycApi,
+    PermitsChicagoApi,
+    SocrataApi,
+    SocrataCatalogApi,
+)
 from .auth import (
     get_arcgis_client,
     get_arcgis_search_client,
+    get_parcels_cook_client,
+    get_parcels_nyc_client,
+    get_permits_chicago_client,
     get_socrata_catalog_client,
     get_socrata_client,
 )
@@ -25,6 +36,21 @@ connector = Connector(
             "client_cls": ArcgisSearchApi,
             "get_client": get_arcgis_search_client,
             "prefix": "arcgis_search",
+        },
+        {
+            "client_cls": ParcelsNycApi,
+            "get_client": get_parcels_nyc_client,
+            "prefix": "parcels_nyc",
+        },
+        {
+            "client_cls": ParcelsCookApi,
+            "get_client": get_parcels_cook_client,
+            "prefix": "parcels_cook",
+        },
+        {
+            "client_cls": PermitsChicagoApi,
+            "get_client": get_permits_chicago_client,
+            "prefix": "permits_chicago",
         },
     ),
     instructions="Operate Deedline. Read before you change; confirm before you delete.",

@@ -20,6 +20,9 @@ JOINS = (
     ("salesComparable", "Document"),
     ("jurisdictionIdentity", "GeopoliticalEntity"),
     ("catalogHitIdentity", "GeopoliticalEntity"),
+    ("parcelJurisdiction", "GeopoliticalEntity"),
+    ("permitCommunity", "Region"),
+    ("comparableParcel", "Feature"),
 )
 
 

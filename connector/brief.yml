@@ -97,6 +97,205 @@ upstreams:
     - start?:integer
     - bbox?:string
     - f?:string
+- prefix: parcels_nyc
+  auth: none
+  base_url_env: DEEDLINE_NYC_BASE_URL
+  record:
+    class: ParcelRecord
+    parent: https://knuckles-team.github.io/ontology/core#Feature
+  operations:
+  - name: list_lots
+    method: GET
+    path: /resource/64uk-42ks.json
+    summary: Tax lots of the municipal land-use dataset (borough, block, lot, owner, assessed value, coordinates).
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          bbl:
+            type: string
+          ownername:
+            type: string
+          assesstot:
+            type: string
+          latitude:
+            type: string
+          longitude:
+            type: string
+          address:
+            type: string
+          zonedist1:
+            type: string
+  sources:
+  - list_operation: list_lots
+    id_field: bbl
+    fields:
+      bbl: bbl
+      ownername: ownername
+      assesstot: assesstot
+      latitude: latitude
+      longitude: longitude
+      address: address
+      zonedist1: zonedist1
+- prefix: parcels_cook
+  auth: none
+  base_url_env: DEEDLINE_COOK_BASE_URL
+  record:
+    class: ParcelRecord
+    parent: https://knuckles-team.github.io/ontology/core#Feature
+  operations:
+  - name: list_parcels
+    method: GET
+    path: /resource/pabr-t5kh.json
+    summary: Parcel universe of the county assessor (parcel number, township, coordinates).
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          pin:
+            type: string
+          year:
+            type: string
+          township_name:
+            type: string
+          lat:
+            type: string
+          lon:
+            type: string
+  - name: list_assessed_values
+    method: GET
+    path: /resource/uzyt-m557.json
+    summary: Assessed values by parcel number and year from the county assessor.
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          row_id:
+            type: string
+          pin:
+            type: string
+          year:
+            type: string
+          board_tot:
+            type: string
+  - name: list_sales
+    method: GET
+    path: /resource/wvhk-k5uv.json
+    summary: Parcel sales of the county assessor (parcel number, sale date and price).
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          row_id:
+            type: string
+          pin:
+            type: string
+          sale_date:
+            type: string
+          sale_price:
+            type: string
+          deed_type:
+            type: string
+  sources:
+  - list_operation: list_parcels
+    id_field: pin
+    instances:
+    - name: universe
+    fields:
+      pin: pin
+      year: year
+      township_name: township_name
+      lat: lat
+      lon: lon
+  - list_operation: list_assessed_values
+    id_field: row_id
+    instances:
+    - name: assessed
+    fields:
+      row_id: row_id
+      pin: pin
+      year: year
+      board_tot: board_tot
+  - record:
+      class: SaleComparable
+      parent: https://knuckles-team.github.io/ontology/core#Document
+    list_operation: list_sales
+    id_field: row_id
+    fields:
+      row_id: row_id
+      pin: pin
+      sale_date: sale_date
+      sale_price: sale_price
+      deed_type: deed_type
+- prefix: permits_chicago
+  auth: none
+  base_url_env: DEEDLINE_CHICAGO_BASE_URL
+  record:
+    class: BuildingPermit
+    parent: https://knuckles-team.github.io/ontology/core#Document
+  operations:
+  - name: list_permits
+    method: GET
+    path: /resource/ydr8-5enu.json
+    summary: Building permits of the city (permit number, type, status, issue date, street address).
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+    response:
+      type: array
+      items:
+        type: object
+        properties:
+          permit_:
+            type: string
+          permit_type:
+            type: string
+          permit_status:
+            type: string
+          issue_date:
+            type: string
+          street_number:
+            type: string
+          street_direction:
+            type: string
+          street_name:
+            type: string
+  sources:
+  - list_operation: list_permits
+    id_field: permit_
+    fields:
+      permit_: permit_
+      permit_type: permit_type
+      permit_status: permit_status
+      issue_date: issue_date
+      street_number: street_number
+      street_name: street_name
 joins:
 - question: Which deedline parcels carry the flood hazard zones and storm surge exposure that breakwater
     maps for the same land plan?
@@ -160,3 +359,36 @@ joins:
     range: GeopoliticalEntity
   shacl: every land record dataset names its jurisdiction identity
   uql: SELECT ?s ?g WHERE { ?s a de:SocrataDataset ; de:jurisdictionIdentity ?g }
+- question: Which deedline parcel records fall in the counties and municipalities that concordance names?
+  connectors:
+  - concordance-connector
+  keys: parcel number and jurisdiction to county and municipality identities
+  owl: ParcelRecord parcelJurisdiction core:GeopoliticalEntity
+  properties:
+  - name: parcelJurisdiction
+    domain: ParcelRecord
+    range: GeopoliticalEntity
+  shacl: every parcel record names its jurisdiction
+  uql: SELECT ?p ?g WHERE { ?p a de:ParcelRecord ; de:parcelJurisdiction ?g }
+- question: Which deedline building permits fall in the communities that townsquare catalogs?
+  connectors:
+  - townsquare-connector
+  keys: permit street address to community geography
+  owl: BuildingPermit permitCommunity core:Region
+  properties:
+  - name: permitCommunity
+    domain: BuildingPermit
+    range: Region
+  shacl: every permit record names the parcel or address it applies to
+  uql: SELECT ?p ?r WHERE { ?p a de:BuildingPermit ; de:permitCommunity ?r }
+- question: Which deedline sales comparables sit on parcels that breakwater maps for flood hazard?
+  connectors:
+  - breakwater-connector
+  keys: sale parcel number to parcel geometry and flood zone
+  owl: SaleComparable comparableParcel core:Feature
+  properties:
+  - name: comparableParcel
+    domain: SaleComparable
+    range: https://knuckles-team.github.io/ontology/core#Feature
+  shacl: every sales comparable names its parcel number
+  uql: SELECT ?s ?f WHERE { ?s a de:SaleComparable ; de:comparableParcel ?f }

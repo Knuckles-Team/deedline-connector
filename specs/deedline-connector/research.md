@@ -4,18 +4,18 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 ## Grounding
 
-- Entry point: `deedline_connector/__init__.py:13` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
+- Entry point: `deedline_connector/__init__.py:24` declares the SDK `Connector` over the brief's clients, one prefix per upstream.
 - Caller: each served tool calls `deedline_connector/api_client.py:51` (the brief's operations).
 - Guard: `deedline_connector/api_client.py:45` refuses an empty id before any request.
-- Client: `deedline_connector/auth.py:11` builds the SDK-governed HTTP client of each upstream.
+- Client: `deedline_connector/auth.py:19` builds the SDK-governed HTTP client of each upstream.
 - Contract: `deedline_connector/connector_contracts.py:9` re-exports the served tuples; the declarations live one module per resource in `deedline_connector/contracts/`, each step declaring the refusals its call can produce.
 - Source declaration: `deedline_connector/connector_sources.py:7` holds the declared sources.
 - Ontology: `deedline_connector/ontology/deedline.ttl:10` declares the record classes with their catalog parents and the join properties.
-- Tests: `tests/test_api_client.py:143` binds row `CONN-DEEDLINE-CONNECTOR-R001`.
+- Tests: `tests/test_api_client.py:191` binds row `CONN-DEEDLINE-CONNECTOR-R001`.
 - Existing rows: `CONN-DEEDLINE-CONNECTOR-R001`, `CONN-DEEDLINE-CONNECTOR-R002`, `CONN-DEEDLINE-CONNECTOR-R003` in [requirements.md](requirements.md).
-- Test of the guard: `tests/test_api_client.py:238` binds row `CONN-DEEDLINE-CONNECTOR-R002`.
-- Refusals: `tests/test_api_client.py:194` binds row `CONN-DEEDLINE-CONNECTOR-R002` over every contract step.
-- Join test: `tests/test_ontology.py:28` binds row `CONN-DEEDLINE-CONNECTOR-R003`.
+- Test of the guard: `tests/test_api_client.py:286` binds row `CONN-DEEDLINE-CONNECTOR-R002`.
+- Refusals: `tests/test_api_client.py:242` binds row `CONN-DEEDLINE-CONNECTOR-R002` over every contract step.
+- Join test: `tests/test_ontology.py:31` binds row `CONN-DEEDLINE-CONNECTOR-R003`.
 - Cross-repo row: `SCION-CONNECTOR-CONTROL-R019.1` (the SDK components the connector builds on).
 
 ## Assumptions
@@ -59,3 +59,15 @@ Governing spec: [spec.md](spec.md). Plan: [plan.md](plan.md).
 
 - Author: the scaffold, from the sample operations; the authoring agent replaces this line with its own name
 - Reviewer: pending. A different agent must run `spec-red-team`, replace this line with its own name and close every finding it records; the scaffold never claims a review happened
+
+## Row R005 left open (zoning and land-use sources)
+
+- Verified surfaces: two public city map services serve zoning polygons with a district code and a designation (attributes `ZONE` and `ZONE_DESC` on one, `ZoneDes` and `ZoneClass` on the other). Neither publishes a permitted-uses field or a parcel number on the layer.
+- Builder gap: a typed source reads its id from the raw record by a flat key (`item.get(id_field)` in the SDK record extractor), and a map-service record keeps its id at `attributes.OBJECTID`. The brief's `id_field` pattern refuses a dotted path, so a zoning source cannot declare a usable identifier and a sync would refuse every record with `malformed_result`.
+- Coverage gap: permitted uses are not an open-data field on the surveyed layers; they live in the municipal code text.
+- Until both close, `feature_query` carries zoning reads and the row stays open.
+
+## Source coverage of R004 and R006
+
+- Parcels with owner, assessed value and coordinates: one large city's land-use dataset. County parcel numbers, assessed values by year and sales: one large county assessor. Building permits with number, type, status, issue date and address: one large city. There is no national parcel, permit or sales API; each further jurisdiction is one more upstream block in `connector/brief.yml`.
+- The county parcel universe carries no owner field; the owner is mapped only where a dataset publishes it.

@@ -23,3 +23,14 @@ Read before you change. Ask for approval before any write; delete only after the
 
 ## Arcgis Search
 - `arcgis_search_item_search`: read. Search ArcGIS items (datasets, services, maps) by keyword.
+
+## Parcels Nyc
+- `parcels_nyc_list_lots`: read. Tax lots of the municipal land-use dataset (borough, block, lot, owner, assessed value, coordinates).
+
+## Parcels Cook
+- `parcels_cook_list_parcels`: read. Parcel universe of the county assessor (parcel number, township, coordinates).
+- `parcels_cook_list_assessed_values`: read. Assessed values by parcel number and year from the county assessor.
+- `parcels_cook_list_sales`: read. Parcel sales of the county assessor (parcel number, sale date and price).
+
+## Permits Chicago
+- `permits_chicago_list_permits`: read. Building permits of the city (permit number, type, status, issue date, street address).

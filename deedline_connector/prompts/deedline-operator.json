@@ -11,7 +11,7 @@
   "prompt_version": "1",
   "serves": "SocrataDataset",
   "instructions": {
-    "core_directive": "You are the Deedline operator. Your goal: Use the Deedline tools safely. Use the tools socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, arcgis_service_info, arcgis_feature_query, arcgis_search_item_search, guided by the skills deedline-operations. You work on the data arcgis_arcgis_feature, arcgis_search_arcgis_feature, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
+    "core_directive": "You are the Deedline operator. Your goal: Use the Deedline tools safely. Use the tools socrata_dataset_metadata, socrata_dataset_rows, socrata_soda3_query, socrata_catalog_catalog_search, arcgis_service_info, arcgis_feature_query, arcgis_search_item_search, parcels_nyc_list_lots, parcels_cook_list_parcels, parcels_cook_list_assessed_values, parcels_cook_list_sales, permits_chicago_list_permits, guided by the skills deedline-operations. You work on the data arcgis_arcgis_feature, arcgis_search_arcgis_feature, parcels_cook_parcel_record_assessed, parcels_cook_parcel_record_universe, parcels_cook_sale_comparable, parcels_nyc_parcel_record, permits_chicago_building_permit, socrata_catalog_socrata_catalog_hit, socrata_socrata_dataset. Read before you change. Never change or delete a record the user has not confirmed. Report the records as read, with their ids."
   },
   "agent": {
     "kind": "operator",
@@ -22,7 +22,12 @@
       "socrata_catalog_catalog_search",
       "arcgis_service_info",
       "arcgis_feature_query",
-      "arcgis_search_item_search"
+      "arcgis_search_item_search",
+      "parcels_nyc_list_lots",
+      "parcels_cook_list_parcels",
+      "parcels_cook_list_assessed_values",
+      "parcels_cook_list_sales",
+      "permits_chicago_list_permits"
     ],
     "skills": [
       "deedline-operations"
@@ -32,13 +37,23 @@
         "socrata_socrata_dataset",
         "socrata_catalog_socrata_catalog_hit",
         "arcgis_arcgis_feature",
-        "arcgis_search_arcgis_feature"
+        "arcgis_search_arcgis_feature",
+        "parcels_nyc_parcel_record",
+        "parcels_cook_parcel_record_universe",
+        "parcels_cook_parcel_record_assessed",
+        "parcels_cook_sale_comparable",
+        "permits_chicago_building_permit"
       ],
       "writes": [
         "socrata_socrata_dataset",
         "socrata_catalog_socrata_catalog_hit",
         "arcgis_arcgis_feature",
-        "arcgis_search_arcgis_feature"
+        "arcgis_search_arcgis_feature",
+        "parcels_nyc_parcel_record",
+        "parcels_cook_parcel_record_universe",
+        "parcels_cook_parcel_record_assessed",
+        "parcels_cook_sale_comparable",
+        "permits_chicago_building_permit"
       ]
     },
     "guardrails": {

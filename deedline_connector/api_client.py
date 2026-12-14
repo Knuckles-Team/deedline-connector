@@ -193,3 +193,104 @@ class ArcgisSearchApi:
             "/sharing/rest/search",
             params=_compact({"q": q, "num": num, "start": start, "bbox": bbox, "f": f}),
         )
+
+
+class ParcelsNycApi:
+    """One method per Deedline Parcels Nyc API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def list_lots(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/64uk-42ks.json: Tax lots of the municipal land-use dataset (borough, block, lot, owner, assessed value, coordinates)."""
+        return _send(
+            self._http.get,
+            "/resource/64uk-42ks.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )
+
+
+class ParcelsCookApi:
+    """One method per Deedline Parcels Cook API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def list_parcels(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/pabr-t5kh.json: Parcel universe of the county assessor (parcel number, township, coordinates)."""
+        return _send(
+            self._http.get,
+            "/resource/pabr-t5kh.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )
+
+    def list_assessed_values(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/uzyt-m557.json: Assessed values by parcel number and year from the county assessor."""
+        return _send(
+            self._http.get,
+            "/resource/uzyt-m557.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )
+
+    def list_sales(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/wvhk-k5uv.json: Parcel sales of the county assessor (parcel number, sale date and price)."""
+        return _send(
+            self._http.get,
+            "/resource/wvhk-k5uv.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )
+
+
+class PermitsChicagoApi:
+    """One method per Deedline Permits Chicago API operation."""
+
+    def __init__(self, http: Any) -> None:
+        self._http = http
+
+    def list_permits(
+        self,
+        limit: int | None = None,
+        offset: int | None = None,
+        where: str | None = None,
+        order: str | None = None,
+    ) -> dict[str, Any]:
+        """GET /resource/ydr8-5enu.json: Building permits of the city (permit number, type, status, issue date, street address)."""
+        return _send(
+            self._http.get,
+            "/resource/ydr8-5enu.json",
+            params=_compact(
+                {"$limit": limit, "$offset": offset, "$where": where, "$order": order}
+            ),
+        )

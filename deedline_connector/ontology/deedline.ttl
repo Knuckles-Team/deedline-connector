@@ -22,6 +22,21 @@
     rdfs:label "Arcgis Feature" ;
     rdfs:comment "A arcgis feature record the connector serves." .
 
+:ParcelRecord a owl:Class ;
+    rdfs:subClassOf core:Feature, core:Concept ;
+    rdfs:label "Parcel Record" ;
+    rdfs:comment "A parcel record record the connector serves." .
+
+:BuildingPermit a owl:Class ;
+    rdfs:subClassOf core:Document, core:Concept ;
+    rdfs:label "Building Permit" ;
+    rdfs:comment "A building permit record the connector serves." .
+
+:SaleComparable a owl:Class ;
+    rdfs:subClassOf core:Document, core:Concept ;
+    rdfs:label "Sale Comparable" ;
+    rdfs:comment "A sale comparable record the connector serves." .
+
 :parcelRecords a owl:ObjectProperty ;
     rdfs:label "parcel records" ;
     rdfs:comment "Links a socrata dataset to the dataset it joins on." ;
@@ -69,3 +84,21 @@
     rdfs:comment "Links a socrata catalog hit to the geopoliticalentity it joins on." ;
     rdfs:domain :SocrataCatalogHit ;
     rdfs:range core:GeopoliticalEntity .
+
+:parcelJurisdiction a owl:ObjectProperty ;
+    rdfs:label "parcel jurisdiction" ;
+    rdfs:comment "Links a parcel record to the geopoliticalentity it joins on." ;
+    rdfs:domain :ParcelRecord ;
+    rdfs:range core:GeopoliticalEntity .
+
+:permitCommunity a owl:ObjectProperty ;
+    rdfs:label "permit community" ;
+    rdfs:comment "Links a building permit to the region it joins on." ;
+    rdfs:domain :BuildingPermit ;
+    rdfs:range core:Region .
+
+:comparableParcel a owl:ObjectProperty ;
+    rdfs:label "comparable parcel" ;
+    rdfs:comment "Links a sale comparable to the feature it joins on." ;
+    rdfs:domain :SaleComparable ;
+    rdfs:range core:Feature .
