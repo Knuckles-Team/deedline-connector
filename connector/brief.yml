@@ -1,0 +1,162 @@
+name: deedline
+summary: 'Land records of the same shape across county and city portals: parcels, appraisal rolls, zoning
+  districts, building and land-use permits and sales comparables, served through the Socrata SODA/open-data
+  surfaces and any ArcGIS MapServer a jurisdiction publishes. Read-only, keyless (no key is required by
+  either surface).'
+description: Reads parcels, appraisal rolls, zoning, permits and sales comparables from county and city
+  open-data portals and ArcGIS map services.
+kind: rest
+upstreams:
+- prefix: socrata
+  auth: none
+  base_url_env: DEEDLINE_SOCRATA_BASE_URL
+  record:
+    class: SocrataDataset
+    parent: https://knuckles-team.github.io/ontology/core#Dataset
+  operations:
+  - name: dataset_metadata
+    method: GET
+    path: /api/views/{dataset_id}.json
+    summary: Dataset metadata (columns, types, attribution) by four-by-four id.
+  - name: dataset_rows
+    method: GET
+    path: /api/views/{dataset_id}/rows.json
+    summary: Dataset rows with legacy pagination.
+    query:
+    - maxRow?:integer
+    - offset?:integer
+  - name: soda3_query
+    method: GET
+    path: /resource/{dataset_id}.json
+    summary: SODA 3.0 SQL-style query over a dataset.
+    query:
+    - $limit?:integer
+    - $offset?:integer
+    - $where?:string
+    - $order?:string
+- prefix: socrata_catalog
+  auth: none
+  base_url_env: DEEDLINE_SOCRATA_CATALOG_BASE_URL
+  record:
+    class: SocrataCatalogHit
+    parent: SearchHit
+  operations:
+  - name: catalog_search
+    method: GET
+    path: /api/catalog/v1
+    summary: Search the national Socrata open-data catalog for datasets.
+    query:
+    - q?:string
+    - limit?:integer
+    - cursor?:string
+- prefix: arcgis
+  auth: none
+  base_url_env: DEEDLINE_ARCGIS_BASE_URL
+  record:
+    class: ArcgisFeature
+    parent: https://knuckles-team.github.io/ontology/core#Feature
+  operations:
+  - name: service_info
+    method: GET
+    path: /arcgis/rest/services/{service_name}/{service_type}/MapServer
+    summary: MapServer service description and layer list.
+    query:
+    - f?:string
+  - name: feature_query
+    method: GET
+    path: /arcgis/rest/services/{service_name}/{service_type}/MapServer/{layer_id}/query
+    summary: Query features of one MapServer layer (attribute, spatial and count).
+    query:
+    - where?:string
+    - objectIds?:string
+    - outFields?:string
+    - outSR?:integer
+    - inSR?:integer
+    - geometry?:string
+    - geometryType?:string
+    - spatialRel?:string
+    - returnGeometry?:boolean
+    - returnCountOnly?:boolean
+    - resultOffset?:integer
+    - resultRecordCount?:integer
+    - f?:string
+- prefix: arcgis_search
+  auth: none
+  base_url_env: DEEDLINE_ARCGIS_SEARCH_BASE_URL
+  record:
+    class: ArcgisFeature
+    parent: https://knuckles-team.github.io/ontology/core#Feature
+  operations:
+  - name: item_search
+    method: GET
+    path: /sharing/rest/search
+    summary: Search ArcGIS items (datasets, services, maps) by keyword.
+    query:
+    - q?:string
+    - num?:integer
+    - start?:integer
+    - bbox?:string
+    - f?:string
+joins:
+- question: Which deedline parcels carry the flood hazard zones and storm surge exposure that breakwater
+    maps for the same land plan?
+  connectors:
+  - breakwater-connector
+  keys: parcel geometry to NFHL FIRM panel and zone codes; county ids to gauge geography
+  owl: SocrataDataset parcelRecords core:Dataset; ArcgisFeature parcelGeometry core:Feature
+  properties:
+  - name: parcelRecords
+    domain: SocrataDataset
+    range: https://knuckles-team.github.io/ontology/core#Dataset
+  - name: parcelGeometry
+    domain: ArcgisFeature
+    range: https://knuckles-team.github.io/ontology/core#Feature
+  shacl: every parcel record names its jurisdiction and geometry source
+  uql: SELECT ?p ?d WHERE { ?p a de:SocrataDataset ; de:parcelRecords ?d }
+- question: Which deedline permits and appraisal values correspond to the communities, schools and broadband
+    gaps that townsquare catalogs around the same parcels?
+  connectors:
+  - townsquare-connector
+  keys: permit addresses and parcel ids to community geographies and census blocks
+  owl: SocrataDataset permitRecords core:Dataset; SocrataDataset appraisalRoll core:Dataset
+  properties:
+  - name: permitRecords
+    domain: SocrataDataset
+    range: https://knuckles-team.github.io/ontology/core#Dataset
+  - name: appraisalRoll
+    domain: SocrataDataset
+    range: https://knuckles-team.github.io/ontology/core#Dataset
+  shacl: every permit record names the parcel or address it applies to
+  uql: SELECT ?p ?a WHERE { ?p a de:SocrataDataset ; de:permitRecords ?a }
+- question: Which deedline parcels and zoning districts carry the protected species ranges and wetlands
+    that fieldguide and stratigraph map on the same ground?
+  connectors:
+  - fieldguide-connector
+  - stratigraph-connector
+  keys: parcel geography to taxon range polygons and wetland polygons
+  owl: ArcgisFeature zoningDistrict core:Region; ArcgisFeature salesComparable core:Document
+  properties:
+  - name: zoningDistrict
+    domain: ArcgisFeature
+    range: Region
+  - name: salesComparable
+    domain: ArcgisFeature
+    range: Document
+  shacl: every zoning district feature names the jurisdiction it belongs to
+  uql: SELECT ?z ?r WHERE { ?z a de:ArcgisFeature ; de:zoningDistrict ?r }
+- question: Which deedline parcels resolve to the place identities that concordance catalogs under the
+    same names?
+  connectors:
+  - concordance-connector
+  keys: county, municipality and census tract names and FIPS codes to QIDs
+  owl: SocrataDataset jurisdictionIdentity core:GeopoliticalEntity; SocrataCatalogHit catalogHitIdentity
+    core:GeopoliticalEntity
+  properties:
+  - name: jurisdictionIdentity
+    domain: SocrataDataset
+    range: GeopoliticalEntity
+  - name: catalogHitIdentity
+    domain: SocrataCatalogHit
+    range: GeopoliticalEntity
+  shacl: every land record dataset names its jurisdiction identity
+  uql: SELECT ?s ?g WHERE { ?s a de:SocrataDataset ; de:jurisdictionIdentity ?g }
