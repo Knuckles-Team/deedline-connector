@@ -21,6 +21,7 @@ repos:
   rev: main
   hooks:
   - id: connector-standard
+  - id: connector-pack-import
   - id: secrets
   - id: spec
     stages: [pre-push]
