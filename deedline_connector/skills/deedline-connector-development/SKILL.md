@@ -10,7 +10,7 @@ tags: [deedline-connector, development, connector, test, gates]
 tier: repository
 metadata:
   author: Knuckles-Team
-  version: '0.1.0'
+  version: '0.1.1'
 ---
 
 # deedline-connector development

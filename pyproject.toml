@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deedline-connector"
-version = "0.1.0"
+version = "0.1.1"
 description = "Reads parcels, appraisal rolls, zoning, permits and sales comparables from county and city open-data portals and ArcGIS map services."
 readme = "README.md"
 requires-python = ">=3.12, <3.15"
