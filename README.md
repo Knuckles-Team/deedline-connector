@@ -1,7 +1,5 @@
 # deedline-connector
 
-![PyPI - Version](https://img.shields.io/pypi/v/deedline-connector)
-![PyPI - License](https://img.shields.io/pypi/l/deedline-connector)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/deedline-connector)
 
 > MCP connector for Deedline.
@@ -52,7 +50,7 @@ Declared in `deedline_connector/connector_sources.py` and served as `connector:/
 ## Installation
 
 ```bash
-pip install deedline-connector
+pip install "deedline-connector @ git+https://github.com/Knuckles-Team/deedline-connector"
 deedline-connector --transport stdio
 ```
 
